@@ -1,29 +1,29 @@
 구분,소스,매체,사용자수
-Display,google , cpc,1781
-Direct,(direct) , (none),1102
-Paid Search,google , cpc,729
-Paid Search,naver , cpc,316
-Organic Search,google , organic,281
-Cross-network,(data not available),,129
-Organic Search,naver , organic,58
-Display,gdn , banner,57
-Organic Search,m.search.naver.com , referral,20
-AI Assistant,chatgpt.com , ai-assistant,19
-Referral,charllasample.cafe24.com , referral,17
-Display,cafe24 , banner,16
-Organic Social,facebook.com , referral,11
-Unassigned,inblog , blog,10
+Display,google , cpc,2001
+Direct,(direct) , (none),1282
+Paid Search,google , cpc,760
+Paid Search,naver , cpc,357
+Organic Search,google , organic,313
+Cross-network,(data not available),,147
+Organic Search,naver , organic,70
+Display,gdn , banner,63
+AI Assistant,chatgpt.com , ai-assistant,25
+Organic Search,m.search.naver.com , referral,23
+Display,cafe24 , banner,19
+Referral,charllasample.cafe24.com , referral,18
+Organic Social,facebook.com , referral,12
+Unassigned,inblog , blog,11
 Organic Search,naver , brand_search_m,9
+Unassigned,BS , brand_search_pc,9
 Referral,aocr.org , referral,8
-Unassigned,BS , brand_search_pc,8
+Referral,catenoid.net , referral,8
 Unassigned,sitbee , ebook2610,8
 Display,viimstudio , banner,7
-Referral,catenoid.net , referral,7
+Referral,br.nate.com , referral,7
 AI Assistant,gemini.google.com , ai-assistant,5
 Organic Social,m.facebook.com , referral,5
+Referral,store.cafe24.com , referral,5
 Organic Search,bing , organic,4
-Referral,br.nate.com , referral,3
-Referral,store.cafe24.com , referral,3
 Unassigned,homepage , ebook2610,3
 Unassigned,nhn_medium=banner , (not set),3
 Organic Social,blog.naver.com , referral,2
@@ -32,6 +32,7 @@ Paid Video,google , cpc,2
 Referral,anne2173.cafe24.com , referral,2
 Referral,big2love.cafe24.com , referral,2
 Referral,hojaefs001.cafe24.com , referral,2
+Referral,megadoga.jp , referral,2
 Referral,ui-deref.de , referral,2
 Unassigned,cafe24 , ebook2610,2
 Unassigned,charlla_inblog , blog,2
@@ -41,6 +42,7 @@ Email,stibee , email,1
 Organic Social,l.facebook.com , referral,1
 Organic Social,m.blog.naver.com , referral,1
 Paid Shopping,naver , cpc,1
+Referral,127.0.0.1:62827 , referral,1
 Referral,app.notion.com , referral,1
 Referral,app.shop-pro.jp , referral,1
 Referral,approval.office.hiworks.com , referral,1
@@ -50,23 +52,26 @@ Referral,bluegrain.cafe24.com , referral,1
 Referral,catenoid.jp , referral,1
 Referral,cheriaube.cafe24.com , referral,1
 Referral,choco27.cafe24.com , referral,1
+Referral,cjfdl8766.cafe24.com , referral,1
 Referral,curelife7676.cafe24.com , referral,1
 Referral,dkotc.cafe24.com , referral,1
 Referral,doubao.com , referral,1
+Referral,flow.team , referral,1
 Referral,future-shop.jp , referral,1
 Referral,genother.cafe24.com , referral,1
 Referral,googleadservices.com , referral,1
 Referral,guessunderwear.cafe24.com , referral,1
+Referral,gw.dholic.com , referral,1
 Referral,gw.hlb-group.com , referral,1
 Referral,gw.yonseidairy.com , referral,1
 Referral,happylalla486.cafe24.com , referral,1
 Referral,hoogswim.cafe24.com , referral,1
 Referral,jublanc11.cafe24.com , referral,1
 Referral,jwg-web.tistory.com , referral,1
+Referral,kodia2511.cafe24.com , referral,1
 Referral,ksjin1016.cafe24.com , referral,1
 Referral,mail.google.com , referral,1
 Referral,mail.yahoo.com , referral,1
-Referral,megadoga.jp , referral,1
 Referral,ming4991.cafe24.com , referral,1
 Referral,miyawa.cafe24.com , referral,1
 Referral,morenvy.com , referral,1
@@ -90,7 +95,6 @@ Referral,urlscanner.mailmarshal.cloud , referral,1
 Referral,vcservice.cafe24.com , referral,1
 Referral,virstyle.cafe24.com , referral,1
 Referral,vshu.cafe24.com , referral,1
-Unassigned,(not set),,1
 Unassigned,gdn , ebook2610,1
 Unassigned,iboss , ebook2,1
 Unassigned,stibee , ebook,1
