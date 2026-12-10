@@ -1,28 +1,48 @@
 구분,소스,매체,사용자수
-Display,google , cpc,324
-Direct,(direct) , (none),151
-Paid Search,google , cpc,72
-Paid Search,naver , cpc,34
-Organic Search,google , organic,32
-Cross-network,(data not available),,19
-Organic Search,naver , organic,11
-AI Assistant,chatgpt.com , ai-assistant,3
-Display,cafe24 , banner,3
-Display,gdn , banner,2
-Organic Search,bing , organic,2
-Organic Search,m.search.naver.com , referral,2
+Display,google , cpc,993
+Direct,(direct) , (none),519
+Paid Search,google , cpc,269
+Organic Search,google , organic,101
+Paid Search,naver , cpc,81
+Cross-network,(data not available),,61
+Organic Search,naver , organic,32
+AI Assistant,chatgpt.com , ai-assistant,19
+Organic Search,m.search.naver.com , referral,10
+Display,cafe24 , banner,8
+Display,gdn , banner,8
+Organic Search,bing , organic,7
+Referral,charllasample.cafe24.com , referral,6
+Unassigned,BS , brand_search_pc,5
+Referral,store.cafe24.com , referral,4
 Organic Social,facebook.com , referral,2
 Organic Social,m.facebook.com , referral,2
+Referral,big2love.cafe24.com , referral,2
 Referral,catenoid.net , referral,2
+Referral,note.com , referral,2
+Unassigned,inblog , blog,2
+Display,ahnlab , banner,1
+Display,linkedin , banner,1
+Organic Search,yahoo , organic,1
+Organic Social,blog.naver.com , referral,1
+Organic Social,m.blog.naver.com , referral,1
+Referral,anne2173.cafe24.com , referral,1
+Referral,app.notion.com , referral,1
 Referral,asas2855.cafe24.com , referral,1
-Referral,big2love.cafe24.com , referral,1
 Referral,blog.catenoid.net , referral,1
 Referral,br.nate.com , referral,1
-Referral,charllasample.cafe24.com , referral,1
+Referral,cherrycrko.cafe24.com , referral,1
+Referral,cjfdl8766.cafe24.com , referral,1
+Referral,esp.sejung.co.kr , referral,1
+Referral,featpaper.com , referral,1
+Referral,genother.cafe24.com , referral,1
+Referral,gw.toocool.co.kr , referral,1
 Referral,hojaefs001.cafe24.com , referral,1
+Referral,mail.naver.com , referral,1
 Referral,ming4991.cafe24.com , referral,1
 Referral,miyawa.cafe24.com , referral,1
 Referral,naya3787.cafe24.com , referral,1
-Referral,store.cafe24.com , referral,1
+Referral,overthebrand.cafe24.com , referral,1
+Referral,saraq0123.cafe24.com , referral,1
+Referral,stayuyh12.cafe24.com , referral,1
 Referral,urbancarry.cafe24.com , referral,1
-Unassigned,BS , brand_search_pc,1
+Unassigned,qletter , cta,1
