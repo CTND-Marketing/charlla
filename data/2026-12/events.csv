@@ -1,73 +1,60 @@
-이벤트,소스,매체,사용자수
-ga4-btn-email-next,(data not available),,15
-ga4-btn-email-next,(direct) , (none),93
-ga4-btn-email-next,BS , brand_search_pc,3
-ga4-btn-email-next,bing , organic,1
-ga4-btn-email-next,br.nate.com , referral,1
-ga4-btn-email-next,chatgpt.com , ai-assistant,1
-ga4-btn-email-next,gdn , banner,1
-ga4-btn-email-next,google , cpc,139
-ga4-btn-email-next,google , organic,17
-ga4-btn-email-next,m.search.naver.com , referral,1
-ga4-btn-email-next,miyawa.cafe24.com , referral,1
-ga4-btn-email-next,naver , cpc,10
-ga4-btn-email-next,naver , organic,1
-ga4-btn-email-next,store.cafe24.com , referral,1
-ga4-btn-gnb-freetrial,(data not available),,17
-ga4-btn-gnb-freetrial,(direct) , (none),17
-ga4-btn-gnb-freetrial,bing , organic,1
-ga4-btn-gnb-freetrial,charllasample.cafe24.com , referral,1
-ga4-btn-gnb-freetrial,gdn , banner,2
-ga4-btn-gnb-freetrial,google , cpc,140
-ga4-btn-gnb-freetrial,google , organic,5
-ga4-btn-gnb-freetrial,m.search.naver.com , referral,1
-ga4-btn-gnb-freetrial,naver , cpc,5
-ga4-btn-gnb-freetrial,naver , organic,2
-ga4-btn-gnb-freetrial,yahoo , organic,1
-ga4-btn-home-footer-freetrial,google , cpc,3
-ga4-btn-home-footer-freetrial,naver , organic,1
-ga4-btn-home-freetrial,(data not available),,20
-ga4-btn-home-freetrial,(direct) , (none),6
-ga4-btn-home-freetrial,blog.naver.com , referral,1
-ga4-btn-home-freetrial,cafe24 , banner,2
-ga4-btn-home-freetrial,chatgpt.com , ai-assistant,1
-ga4-btn-home-freetrial,gdn , banner,1
-ga4-btn-home-freetrial,google , cpc,297
-ga4-btn-home-freetrial,google , organic,6
-ga4-btn-home-freetrial,inblog , blog,1
-ga4-btn-home-freetrial,naver , cpc,24
-ga4-btn-home-freetrial,naver , organic,2
-ga4-btn-multiplayer-free,google , cpc,1
-ga4-btn-multiplayer-free,naver , cpc,1
-ga4_btn_basic_free,(direct) , (none),1
-sign-up-create-account-social,(data not available),,7
-sign-up-create-account-social,(direct) , (none),23
-sign-up-create-account-social,cafe24 , banner,1
-sign-up-create-account-social,chatgpt.com , ai-assistant,1
-sign-up-create-account-social,google , cpc,78
-sign-up-create-account-social,google , organic,2
-sign-up-create-account-social,naver , cpc,10
-sign-up-create-account-social,naver , organic,1
-sign_up,(data not available),,1
-sign_up,(direct) , (none),18
-sign_up,blog.naver.com , referral,1
-sign_up,cafe24 , banner,2
-sign_up,chatgpt.com , ai-assistant,1
-sign_up,google , cpc,27
-sign_up,google , organic,2
-sign_up,naver , cpc,4
-sign_up,naver , organic,1
-sign_up_cafe24_app,(direct) , (none),11
-sign_up_create_account,(direct) , (none),22
-sign_up_create_account,blog.naver.com , referral,1
-sign_up_create_account,cafe24 , banner,1
-sign_up_create_account,google , cpc,4
-sign_up_create_account,google , organic,1
-sign_up_create_account,naver , organic,2
-start_sign_up,(data not available),,2
-start_sign_up,(direct) , (none),7
-start_sign_up,bing , organic,1
-start_sign_up,google , cpc,34
-start_sign_up,google , organic,2
-start_sign_up,naver , cpc,1
-start_sign_up,naver , organic,2
+구분,소스,매체,사용자수,,,,,,,
+Display,google , cpc,1519,,,,,,,
+Direct,(direct) , (none),860,,,,,,,
+Paid Search,google , cpc,520,,,,,,,
+Organic Search,google , organic,157,,,,,,,
+Paid Search,naver , cpc,130,,,,,,,
+Cross-network,(data not available),,94,,,,,,,
+Organic Search,naver , organic,45,,,,,,,
+AI Assistant,chatgpt.com , ai-assistant,23,,,,,,,
+Display,gdn , banner,17,,,,,,,
+Organic Search,m.search.naver.com , referral,15,,,,,,,
+Referral,charllasample.cafe24.com , referral,11,,,,,,,
+Display,cafe24 , banner,10,,,,,,,
+Organic Search,bing , organic,9,,,,,,,
+Unassigned,BS , brand_search_pc,6,,,,,,,
+Organic Social,m.facebook.com , referral,4,,,,,,,
+Referral,catenoid.net , referral,4,,,,,,,
+Referral,store.cafe24.com , referral,4,,,,,,,
+Display,viimstudio , banner,3,,,,,,,
+Organic Social,facebook.com , referral,3,,,,,,,
+Unassigned,inblog , blog,3,,,,,,,
+Organic Search,yahoo , organic,2,,,,,,,
+Referral,big2love.cafe24.com , referral,2,,,,,,,
+Referral,blog.catenoid.net , referral,2,,,,,,,
+Referral,br.nate.com , referral,2,,,,,,,
+Referral,gw.dkpharm.co.kr , referral,2,,,,,,,
+Referral,note.com , referral,2,,,,,,,
+Display,ahnlab , banner,1,,,,,,,
+Display,linkedin , banner,1,,,,,,,
+Organic Social,blog.naver.com , referral,1,,,,,,,
+Organic Social,m.blog.naver.com , referral,1,,,,,,,
+Paid Video,google , cpc,1,,,,,,,
+Referral,6lueparr0t.github.io , referral,1,,,,,,,
+Referral,anne2173.cafe24.com , referral,1,,,,,,,
+Referral,api.shop-pro.jp , referral,1,,,,,,,
+Referral,app.notion.com , referral,1,,,,,,,
+Referral,asas2855.cafe24.com , referral,1,,,,,,,
+Referral,cherrycrko.cafe24.com , referral,1,,,,,,,
+Referral,choco27.cafe24.com , referral,1,,,,,,,
+Referral,cjfdl8766.cafe24.com , referral,1,,,,,,,
+Referral,dibambi.cafe24.com , referral,1,,,,,,,
+Referral,esp.sejung.co.kr , referral,1,,,,,,,
+Referral,featpaper.com , referral,1,,,,,,,
+Referral,genother.cafe24.com , referral,1,,,,,,,
+Referral,gw.toocool.co.kr , referral,1,,,,,,,
+Referral,hojaefs001.cafe24.com , referral,1,,,,,,,
+Referral,mail.naver.com , referral,1,,,,,,,
+Referral,ming4991.cafe24.com , referral,1,,,,,,,
+Referral,miyawa.cafe24.com , referral,1,,,,,,,
+Referral,namu.wiki , referral,1,,,,,,,
+Referral,naya3787.cafe24.com , referral,1,,,,,,,
+Referral,outlook.live.com , referral,1,,,,,,,
+Referral,overthebrand.cafe24.com , referral,1,,,,,,,
+Referral,saraq0123.cafe24.com , referral,1,,,,,,,
+Referral,stayuyh12.cafe24.com , referral,1,,,,,,,
+Referral,urbancarry.cafe24.com , referral,1,,,,,,,
+Referral,vertexaisearch.cloud.google.com , referral,1,,,,,,,
+Unassigned,charlla_inblog , blog,1,,,,,,,
+Unassigned,nhn_medium=banner , (not set),1,,,,,,,
+Unassigned,qletter , cta,1,,,,,,,
