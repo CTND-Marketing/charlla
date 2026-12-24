@@ -1,0 +1,103 @@
+{
+  "_설명": "찰나 2027 대시보드 채널 분류 규칙. GA4 '첫 사용자' 기준(소스·매체·캠페인·기본 채널 그룹). 위 채널부터 순서대로 검사해서 처음 맞는 채널로 분류합니다. 대소문자는 구분하지 않습니다. 한 { } 안의 조건은 '모두 맞아야' 하고, rules 목록에 { }가 여러 개면 '하나만 맞아도' 됩니다.",
+
+  "channels": [
+    {
+      "id": "ai",
+      "name": "AI",
+      "_설명": "소스에 아래 단어가 들어가거나, GA4 채널 그룹이 AI Assistant인 경우",
+      "rules": [
+        { "source_contains": ["chatgpt", "openai", "perplexity", "gemini", "bard", "copilot", "claude", "anthropic", "wrtn", "deepseek", "grok", "mistral", "you.com", "phind", "clova"] },
+        { "channel_group": ["AI Assistant"] }
+      ]
+    },
+    {
+      "id": "direct",
+      "name": "Direct",
+      "_설명": "직접 유입 + 찰나 샘플몰(charllasample.cafe24.com)에서 넘어온 유입",
+      "rules": [
+        { "source_medium": ["(direct) / (none)"] },
+        { "channel_group": ["Direct"] },
+        { "source": ["charllasample.cafe24.com"] }
+      ]
+    },
+    {
+      "id": "google_kw",
+      "name": "구글 키워드",
+      "_설명": "google / cpc 이면서 캠페인 이름에 'G검색' 또는 'home'이 들어간 경우 (구글 검색광고 링크의 utm_campaign이 home)",
+      "source_medium": ["google / cpc"],
+      "campaign_contains": ["g검색", "home"]
+    },
+    {
+      "id": "gdn",
+      "name": "구글 GDN",
+      "_설명": "google / cpc 이면서 캠페인에 'GDN' 또는 '타겟팅'이 들어간 경우 + 소스 gdn + Cross-network(실적 최대화)",
+      "rules": [
+        { "source_medium": ["google / cpc"], "campaign_contains": ["gdn", "타겟팅", "타게팅"] },
+        { "source": ["gdn", "(data not available)"] },
+        { "channel_group": ["Cross-network"] }
+      ]
+    },
+    {
+      "id": "naver_kw",
+      "name": "네이버 키워드",
+      "_설명": "naver / cpc + 브랜드검색(BS, brand_search)",
+      "rules": [
+        { "source_contains": ["naver"], "medium": ["cpc"] },
+        { "medium": ["brand_search_pc", "brand_search_m"] },
+        { "source": ["bs"] }
+      ]
+    },
+    {
+      "id": "cafe24",
+      "name": "카페24",
+      "_설명": "카페24 스토어(store.cafe24.com / referral)와 카페24 배너(cafe24 / banner)만. 개별 쇼핑몰(xxx.cafe24.com)에서 넘어온 유입은 기타. 가입은 아래 cafe24_signup_move 규칙도 함께 적용",
+      "source_medium": ["store.cafe24.com / referral", "cafe24 / banner"]
+    },
+    {
+      "id": "organic",
+      "name": "Organic",
+      "_설명": "자연검색 + 블로그 + 뉴스레터",
+      "rules": [
+        { "medium": ["organic"] },
+        { "channel_group": ["Organic Search"] },
+        { "source": ["inblog", "charlla_inblog", "blog", "naverblog", "blog.naver.com", "m.blog.naver.com", "blog.catenoid.net"] },
+        { "source": ["stibee", "qletter"] },
+        { "medium": ["ebook", "ebook2", "newsletter"] }
+      ]
+    },
+    {
+      "id": "sns",
+      "name": "SNS",
+      "_설명": "인스타그램, 페이스북, 링크드인 (유료·무료 모두). 블로그는 위 Organic에서 먼저 분류되므로 여기로 오지 않음",
+      "rules": [
+        { "source_contains": ["instagram", "facebook", "linkedin", "lnkd.in"] },
+        { "source": ["ig", "fb"] },
+        { "channel_group": ["Organic Social", "Paid Social"] }
+      ]
+    },
+    {
+      "id": "etc",
+      "name": "기타",
+      "_설명": "위 어디에도 해당하지 않는 나머지 (viimstudio 제휴, 아이보스, 오픈애즈, 기타 referral 등)"
+    }
+  ],
+
+  "ads_group": {
+    "name": "Ads (전체)",
+    "members": ["google_kw", "gdn", "naver_kw", "cafe24"]
+  },
+
+  "signup_events": ["sign_up"],
+
+  "cafe24_signup_move": {
+    "enabled": true,
+    "_설명": "enabled=false로 바꾸면 이 규칙을 끈다. 카페24 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app + 회원가입:cafe24_console. 홈페이지 GA4: 탐색 보고서와 같은 유입경로 방식으로 signup_entry 값마다 funnel_start_event(계정 만들기) → event(가입 완료)를 거친 사람 수를 세서, Direct로 잡힌 사람만 카페24로 옮김(광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 둠. 총 가입수는 그대로). 콘솔 GA4(유료 전환 탭)에는 signup_entry가 없어서, 가입 방식(method)이 cafe24이고 홈페이지 가입 버튼 기록(acq_entry_cta)이 (none)인 가입을 같은 것으로 본다",
+    "event": "sign_up",
+    "funnel_start_event": "sign_up_create_account",
+    "param": "customEvent:signup_entry",
+    "values": ["cafe24_app", "cafe24_console"],
+    "from": "direct",
+    "to": "cafe24"
+  }
+}
