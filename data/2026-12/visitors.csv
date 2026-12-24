@@ -1,60 +1,84 @@
 구분,소스,매체,사용자수
-Display,google , cpc,1519
-Direct,(direct) , (none),860
-Paid Search,google , cpc,520
-Organic Search,google , organic,157
-Paid Search,naver , cpc,130
-Cross-network,(data not available),,94
-Organic Search,naver , organic,45
-AI Assistant,chatgpt.com , ai-assistant,23
-Display,gdn , banner,17
-Organic Search,m.search.naver.com , referral,15
-Referral,charllasample.cafe24.com , referral,11
-Display,cafe24 , banner,10
-Organic Search,bing , organic,9
-Unassigned,BS , brand_search_pc,6
-Organic Social,m.facebook.com , referral,4
-Referral,catenoid.net , referral,4
+Display,google , cpc,2024
+Direct,(direct) , (none),1174
+Paid Search,google , cpc,737
+Organic Search,google , organic,214
+Paid Search,naver , cpc,166
+Cross-network,(data not available),,119
+Organic Search,naver , organic,59
+AI Assistant,chatgpt.com , ai-assistant,32
+Display,gdn , banner,25
+Organic Search,m.search.naver.com , referral,16
+Referral,charllasample.cafe24.com , referral,14
+Display,cafe24 , banner,12
+Organic Search,bing , organic,10
+Display,viimstudio , banner,7
+Unassigned,BS , brand_search_pc,7
+Organic Social,facebook.com , referral,6
+Referral,catenoid.net , referral,6
+Organic Social,m.facebook.com , referral,5
+Unassigned,inblog , blog,5
 Referral,store.cafe24.com , referral,4
-Display,viimstudio , banner,3
-Organic Social,facebook.com , referral,3
-Unassigned,inblog , blog,3
+AI Assistant,gemini.google.com , ai-assistant,3
 Organic Search,yahoo , organic,2
+Organic Social,blog.naver.com , referral,2
+Paid Video,google , cpc,2
 Referral,big2love.cafe24.com , referral,2
 Referral,blog.catenoid.net , referral,2
 Referral,br.nate.com , referral,2
 Referral,gw.dkpharm.co.kr , referral,2
 Referral,note.com , referral,2
+Unassigned,nhn_medium=banner , (not set),2
 Display,ahnlab , banner,1
 Display,linkedin , banner,1
-Organic Social,blog.naver.com , referral,1
+Organic Search,duckduckgo , organic,1
+Organic Social,l.facebook.com , referral,1
 Organic Social,m.blog.naver.com , referral,1
-Paid Video,google , cpc,1
 Referral,6lueparr0t.github.io , referral,1
 Referral,anne2173.cafe24.com , referral,1
 Referral,api.shop-pro.jp , referral,1
 Referral,app.notion.com , referral,1
+Referral,app.shop-pro.jp , referral,1
 Referral,asas2855.cafe24.com , referral,1
+Referral,catenoid.jp , referral,1
 Referral,cherrycrko.cafe24.com , referral,1
 Referral,choco27.cafe24.com , referral,1
 Referral,cjfdl8766.cafe24.com , referral,1
+Referral,devilfinder.com , referral,1
 Referral,dibambi.cafe24.com , referral,1
 Referral,esp.sejung.co.kr , referral,1
 Referral,featpaper.com , referral,1
+Referral,fooxx.com , referral,1
 Referral,genother.cafe24.com , referral,1
+Referral,guessunderwear.cafe24.com , referral,1
 Referral,gw.toocool.co.kr , referral,1
 Referral,hojaefs001.cafe24.com , referral,1
+Referral,jira.simplexi.com , referral,1
+Referral,l.meta.ai , referral,1
+Referral,lexisweb.com , referral,1
+Referral,m.ivanahelsinki.co.kr , referral,1
+Referral,mail.google.com , referral,1
 Referral,mail.naver.com , referral,1
+Referral,mail.skole.hr , referral,1
+Referral,megadoga.jp , referral,1
 Referral,ming4991.cafe24.com , referral,1
 Referral,miyawa.cafe24.com , referral,1
 Referral,namu.wiki , referral,1
 Referral,naya3787.cafe24.com , referral,1
 Referral,outlook.live.com , referral,1
 Referral,overthebrand.cafe24.com , referral,1
+Referral,picturesearch.imense.com , referral,1
+Referral,pinksaltcloset.cafe24.com , referral,1
+Referral,saintluxure.cafe24.com , referral,1
 Referral,saraq0123.cafe24.com , referral,1
+Referral,scrubtheweb.com , referral,1
+Referral,search.com , referral,1
+Referral,searches.com , referral,1
+Referral,siteslikesites.com , referral,1
 Referral,stayuyh12.cafe24.com , referral,1
 Referral,urbancarry.cafe24.com , referral,1
 Referral,vertexaisearch.cloud.google.com , referral,1
+Referral,webextract.profound.net , referral,1
 Unassigned,charlla_inblog , blog,1
-Unassigned,nhn_medium=banner , (not set),1
+Unassigned,naverblog , blog,1
 Unassigned,qletter , cta,1
