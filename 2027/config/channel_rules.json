@@ -51,7 +51,7 @@
     {
       "id": "cafe24",
       "name": "카페24",
-      "_설명": "카페24 배너(cafe24 / banner) + 카페24 스토어(store.cafe24.com) + 개별 쇼핑몰(xxx.cafe24.com)에서 넘어온 유입. 찰나 샘플몰(charllasample.cafe24.com)은 위 Direct에서 먼저 분류. 카페24 앱 가입은 여기 넣지 않고 따로 보여줌(아래 cafe24_signup_move)",
+      "_설명": "카페24 배너(cafe24 / banner) + 카페24 스토어(store.cafe24.com) + 개별 쇼핑몰(xxx.cafe24.com)에서 넘어온 유입. 찰나 샘플몰(charllasample.cafe24.com)은 위 Direct에서 먼저 분류. 카페24 앱 가입도 포함(아래 cafe24_signup_move)",
       "rules": [
         { "source_medium": ["cafe24 / banner"] },
         { "source_contains": [".cafe24.com"], "medium": ["referral"] }
@@ -94,8 +94,9 @@
   "signup_events": ["sign_up"],
 
   "cafe24_signup_move": {
-    "enabled": false,
-    "_설명": "지금은 꺼 둠(false): 카페24 앱 가입도 처음 온 채널(대부분 Direct)로 센다. true로 바꾸면 Direct로 잡힌 앱 가입을 카페24로 옮긴다. 켜고 끄는 것과 상관없이 앱 가입 시도·완료는 흐름 그래프 아래에 따로 보여준다. 앱 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app (funnel_start_event = 가입 시도, event = 가입 완료). cafe24_console은 카페24 계정 연동일 뿐이라 채널을 정할 때 쓰지 않는다",
+    "enabled": true,
+    "keep_from": true,
+    "_설명": "카페24 앱 가입(회원가입:cafe24_app)은 카페24로 센다. 랜딩을 거치지 않으므로 가입 시도(funnel_start_event)를 유입, 가입 완료(event)를 가입으로 본다. GA4가 이 고객을 Direct로 분류하지만 keep_from=true라 Direct 숫자는 줄이지 않는다(같은 고객이 양쪽에 있어 채널 합이 전체보다 크고, 전체는 실제 인원으로 보여준다). false로 바꾸면 Direct에서 뺀다. cafe24_console은 카페24 계정 연동일 뿐이라 채널을 정할 때 쓰지 않는다",
     "event": "sign_up",
     "funnel_start_event": "sign_up_create_account",
     "param": "customEvent:signup_entry",

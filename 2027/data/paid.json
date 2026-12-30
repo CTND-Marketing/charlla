@@ -4,7 +4,7 @@
    "channel": {
     "card": {
      "ai": 0,
-     "cafe24": 0,
+     "cafe24": 1,
      "direct": 2,
      "etc": 1,
      "gdn": 0,
@@ -14,7 +14,7 @@
     },
     "copy": {
      "ai": 2,
-     "cafe24": 3,
+     "cafe24": 21,
      "direct": 33,
      "etc": 19,
      "gdn": 0,
@@ -34,7 +34,7 @@
     },
     "signup": {
      "ai": 2,
-     "cafe24": 3,
+     "cafe24": 31,
      "direct": 53,
      "etc": 82,
      "gdn": 39,
@@ -44,7 +44,7 @@
     },
     "upload": {
      "ai": 2,
-     "cafe24": 3,
+     "cafe24": 26,
      "direct": 40,
      "etc": 24,
      "gdn": 6,
@@ -72,7 +72,12 @@
     "godomall": 2,
     "makeshop": 1
    },
-   "signup": 215
+   "signup": 215,
+   "steps": {
+    "card": 3,
+    "copy": 59,
+    "upload": 84
+   }
   }
  },
  "cum_paid": null,
@@ -87,5 +92,5 @@
   "signup_from": "2026-10-07",
   "signup_to": "2026-12-29"
  },
- "updated": "2026-12-30 14:41"
+ "updated": "2026-12-30 14:59"
 }

@@ -119,28 +119,37 @@ def main():
 
     def channel(r):
         """첫 유입 경로가 우선이고, 경로를 모르면 기타. 커머스 플랫폼은 보지 않는다.
-        Direct·경로 모름인데 카페24 앱·콘솔에서 바로 가입했으면 카페24."""
+        카페24 앱에서 바로 가입한 사람은 channels()에서 카페24를 더한다."""
         ch, camp = acq.get(r['id'], ('', ''))
         cid = 'etc'
         if ' / ' in ch:
             s, m = ch.split(' / ', 1)
             cid = classify(dict(group='', source=s, medium=m, campaign=camp), rules)
-        return 'cafe24' if r['id'] in c24 and (cid == 'direct' or not ch) else cid
+        return cid
 
-    # channel: 단계 → 채널 → 고객 수 (그 달 가입자가 지금까지 한 행동)
-    cohort = defaultdict(lambda: {'signup': 0, 'paid': 0, 'channel': {k: defaultdict(int) for k in ('signup', *STEP_EVENTS, 'paid')},
+    def channels(r):
+        """이 고객을 셀 채널 목록. 카페24 앱 가입은 카페24로 세고, keep_from=true면 Direct에도 그대로 둔다(양쪽에 셈)."""
+        cid = channel(r)
+        if r['id'] not in c24 or not (cid == 'direct' or r['id'] not in acq):
+            return [cid]
+        return ['cafe24', cid] if rules['cafe24_signup_move'].get('keep_from') and cid == 'direct' else ['cafe24']
+
+    # channel: 단계 → 채널 → 고객 수 (그 달 가입자가 지금까지 한 행동). signup·paid·steps = 실제 전체 인원
+    cohort = defaultdict(lambda: {'signup': 0, 'paid': 0, 'steps': {k: 0 for k in STEP_EVENTS}, 'channel': {k: defaultdict(int) for k in ('signup', *STEP_EVENTS, 'paid')},
                                   'plan': defaultdict(int), 'method': defaultdict(int), 'platform': defaultdict(int)})
     months = defaultdict(lambda: {'paid': 0, 'churn': None if churn is None else 0})
     for r in rows:
         if r['signup'] >= start:
-            ch = channel(r)
             c = cohort[r['signup'][:7]]
             c['signup'] += 1
             c['paid'] += r['paid']
-            c['channel']['signup'][ch] += 1
             for k in STEP_EVENTS:
-                c['channel'][k][ch] += r['id'] in done[k]
-            c['channel']['paid'][ch] += r['paid']
+                c['steps'][k] += r['id'] in done[k]
+            for ch in channels(r):
+                c['channel']['signup'][ch] += 1
+                for k in STEP_EVENTS:
+                    c['channel'][k][ch] += r['id'] in done[k]
+                c['channel']['paid'][ch] += r['paid']
             c['plan'][plan_group(r['plan'])] += 1
             c['method'][meth.get(r['id'], 'unknown')] += 1
             c['platform'][r['platform']] += 1
