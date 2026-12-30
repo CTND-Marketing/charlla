@@ -168,12 +168,11 @@
     return s + '</svg>';
   }
 
-  // ---------- 흐름 그래프 아래: 카페24 유입의 뜻과 어드민 가입 ----------
+  // ---------- 흐름 그래프 아래: 카페24 어드민에서 바로 가입한 고객 ----------
   function cafe24Note(ms) {
     const a = { tried: 0, done: 0 };
     for (const m of ms) { const x = (D.landing.cafe24_app || {})[m]; if (x) { a.tried += x.tried; a.done += x.done; } }
-    return `<p class="note">* 카페24 유입 = 카페24 배너·스토어·쇼핑몰을 통해 홈페이지에 방문한 고객</p>` +
-      (a.tried ? `<p class="note" style="margin-top:8px">* 홈페이지를 거치지 않고 카페24 어드민에서 바로 가입: <b>시도 ${fmt(a.tried)}명 → 완료 ${fmt(a.done)}명</b> (유입에는 넣지 않고 가입에만 포함)</p>` : '');
+    return a.tried ? `<p class="note">* 홈페이지를 거치지 않고 카페24 어드민에서 바로 가입: <b>시도 ${fmt(a.tried)}명 → 완료 ${fmt(a.done)}명</b> (유입에는 넣지 않고 가입에만 포함)</p>` : '';
   }
 
   // ---------- 차트: 채널별 유입 → 가입 → 유료 전환 (3단계 흐름) ----------
