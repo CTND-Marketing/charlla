@@ -51,8 +51,11 @@
     {
       "id": "cafe24",
       "name": "카페24",
-      "_설명": "카페24 스토어(store.cafe24.com / referral)와 카페24 배너(cafe24 / banner)만. 개별 쇼핑몰(xxx.cafe24.com)에서 넘어온 유입은 기타. 가입은 아래 cafe24_signup_move 규칙도 함께 적용",
-      "source_medium": ["store.cafe24.com / referral", "cafe24 / banner"]
+      "_설명": "카페24 배너(cafe24 / banner) + 카페24 스토어(store.cafe24.com) + 개별 쇼핑몰(xxx.cafe24.com)에서 넘어온 유입. 찰나 샘플몰(charllasample.cafe24.com)은 위 Direct에서 먼저 분류. 가입은 아래 cafe24_signup_move 규칙도 함께 적용",
+      "rules": [
+        { "source_medium": ["cafe24 / banner"] },
+        { "source_contains": [".cafe24.com"], "medium": ["referral"] }
+      ]
     },
     {
       "id": "organic",
@@ -92,11 +95,11 @@
 
   "cafe24_signup_move": {
     "enabled": true,
-    "_설명": "enabled=false로 바꾸면 이 규칙을 끈다. 카페24 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app + 회원가입:cafe24_console. 홈페이지 GA4: 탐색 보고서와 같은 유입경로 방식으로 signup_entry 값으로 funnel_start_event(계정 만들기)를 시작해 event(가입 완료)까지 간 사람 수를 세서, Direct로 잡힌 사람만 카페24로 옮김(광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 둠. 총 가입수는 그대로). 콘솔 GA4(유료 전환 탭)에는 signup_entry가 없어서, 가입 방식(method)이 cafe24이고 홈페이지 가입 버튼 기록(acq_entry_cta)이 (none)인 가입을 같은 것으로 본다",
+    "_설명": "enabled=false로 바꾸면 이 규칙을 끈다. 카페24 앱 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app. signup_entry가 cafe24_app인 funnel_start_event(계정 만들기)로 시작해 event(가입 완료)까지 간 사람 중 Direct로 잡힌 사람만 카페24로 옮김(광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 둠. 총 가입수는 그대로). cafe24_console은 찰나 사이트로 와서 가입 방법만 카페24를 고른 것이라 옮기지 않고 처음 온 채널에 둔다. 콘솔 GA4(유료 전환 탭)에는 signup_entry가 없어서, 가입 방식(method)이 cafe24이고 홈페이지 가입 버튼 기록(acq_entry_cta)이 (none)인 가입을 앱 가입으로 본다",
     "event": "sign_up",
     "funnel_start_event": "sign_up_create_account",
     "param": "customEvent:signup_entry",
-    "values": ["cafe24_app", "cafe24_console"],
+    "values": ["cafe24_app"],
     "from": "direct",
     "to": "cafe24"
   }
