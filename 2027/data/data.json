@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 10:07",
+ "updated_at": "2026-12-30 14:29",
  "period": {
   "start": "2026-12-01",
   "end": "2026-12-29"
@@ -65,17 +65,17 @@
      "organic": 360,
      "naver_kw": 196,
      "ai": 43,
-     "cafe24": 25,
+     "cafe24": 46,
      "sns": 20,
-     "etc": 79
+     "etc": 58
     },
     "signup": {
-     "direct": 36,
+     "direct": 41,
      "gdn": 71,
      "google_kw": 26,
      "organic": 13,
      "naver_kw": 7,
-     "cafe24": 58,
+     "cafe24": 53,
      "ai": 3,
      "etc": 2
     }
@@ -217,30 +217,30 @@
    "2026-12": {
     "inflow": 5671,
     "signup": 216,
-    "sessions": 7795,
-    "engaged": 4079
+    "sessions": 7813,
+    "engaged": 4031
    }
   },
   "channel_detail": {
    "2026-12": {
     "gdn": {
-     "sessions": 3265,
-     "engaged": 1635,
+     "sessions": 3266,
+     "engaged": 1636,
      "inflow_mobile": 2304,
      "inflow_pc": 59,
      "signup_mobile": 69,
      "signup_pc": 2
     },
     "direct": {
-     "sessions": 2591,
-     "engaged": 1268,
+     "sessions": 2589,
+     "engaged": 1269,
      "inflow_mobile": 338,
      "inflow_pc": 1487,
      "signup_mobile": 16,
-     "signup_pc": 20
+     "signup_pc": 25
     },
     "google_kw": {
-     "sessions": 810,
+     "sessions": 811,
      "engaged": 431,
      "inflow_mobile": 599,
      "inflow_pc": 166,
@@ -271,21 +271,13 @@
      "signup_mobile": 0,
      "signup_pc": 3
     },
-    "etc": {
-     "sessions": 182,
-     "engaged": 122,
-     "inflow_mobile": 8,
-     "inflow_pc": 71,
-     "signup_mobile": 0,
-     "signup_pc": 2
-    },
     "cafe24": {
-     "sessions": 32,
-     "engaged": 24,
+     "sessions": 128,
+     "engaged": 99,
      "inflow_mobile": 0,
-     "inflow_pc": 25,
+     "inflow_pc": 46,
      "signup_mobile": 0,
-     "signup_pc": 58
+     "signup_pc": 53
     },
     "sns": {
      "sessions": 20,
@@ -294,11 +286,19 @@
      "inflow_pc": 12,
      "signup_mobile": 0,
      "signup_pc": 0
+    },
+    "etc": {
+     "sessions": 86,
+     "engaged": 47,
+     "inflow_mobile": 8,
+     "inflow_pc": 50,
+     "signup_mobile": 0,
+     "signup_pc": 2
     }
    }
   },
   "cafe24_app_moved": {
-   "2026-12": 52
+   "2026-12": 47
   }
  },
  "signup_methods": {
