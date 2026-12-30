@@ -145,7 +145,7 @@ def landing(client, prop, start, end, rules):
         signup[ym(m)][classify(row_of(g, s, md, c), rules)] += n
 
     # 카페24 앱 가입 시도·완료(signup_entry = cafe24_app)는 따로 보여준다.
-    # enabled=true면 앱 가입을 카페24로 센다. 랜딩을 거치지 않으므로 유입 = 가입 시도, 가입 = 가입 완료(GA4 탐색 '회원가입 유입경로').
+    # enabled=true면 앱 가입 완료(GA4 탐색 '회원가입 유입경로')를 카페24 가입에 더한다. 홈페이지 방문이 아니므로 유입에는 더하지 않는다.
     # 광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 두고, Direct로 잡힌 사람만 카페24에 더한다.
     # keep_from=true면 Direct 숫자는 줄이지 않는다(같은 사람이 양쪽에 있어 채널 합 > 전체. 전체는 totals를 쓴다).
     mv = rules['cafe24_signup_move']
@@ -154,21 +154,21 @@ def landing(client, prop, start, end, rules):
     for name, part in (('tried', tried), ('done', done)):
         for (k, _), n in part.items():
             app[k][name] += n
-    parts = [(inflow, mv['funnel_start_event'], tried), (signup, mv['event'], done)] if mv['enabled'] else []
-    for table, event, people in parts:
+    people = done if mv['enabled'] else {}
+    if people:
         total, covered = defaultdict(int), defaultdict(int)
         for (k, _), n in people.items():
             total[k] += n
         for m, g, s, md, c, n in report(client, prop, start, end, ['yearMonth'] + FIRST_USER_DIMS,
-                                        flt=f_and(f_eq('eventName', event), f_in(mv['param'], mv['values']))):
+                                        flt=f_and(f_eq('eventName', mv['event']), f_in(mv['param'], mv['values']))):
             k, cid = ym(m), classify(row_of(g, s, md, c), rules)
             if cid != mv['from']:
                 covered[k] += n
         for k, n in total.items():
-            x = min(max(n - covered[k], 0), table[k].get(mv['from'], 0))
-            table[k][mv['to']] += x
+            x = min(max(n - covered[k], 0), signup[k].get(mv['from'], 0))
+            signup[k][mv['to']] += x
             if not mv['keep_from']:
-                table[k][mv['from']] -= x
+                signup[k][mv['from']] -= x
 
     dev_in, dev_su = nested(), nested()
     for m, d, n in report(client, prop, start, end, ['yearMonth', 'deviceCategory']):
@@ -189,7 +189,7 @@ def landing(client, prop, start, end, rules):
     for m, ses, eng in report(client, prop, start, end, ['yearMonth'], metric=['sessions', 'engagedSessions']):
         totals.setdefault(ym(m), {}).update(sessions=ses, engaged=eng)
 
-    detail = channel_detail(client, prop, start, end, rules, row_of, [(p, e, n) for p, (_, e, n) in zip(('inflow_', 'signup_'), parts)])
+    detail = channel_detail(client, prop, start, end, rules, row_of, people)
 
     return {
         'channel': {k: {'inflow': dict(inflow[k]), 'signup': dict(signup[k])} for k in sorted(set(inflow) | set(signup))},
@@ -201,7 +201,7 @@ def landing(client, prop, start, end, rules):
     }
 
 
-def channel_detail(client, prop, start, end, rules, row_of, app_parts):
+def channel_detail(client, prop, start, end, rules, row_of, people):
     """채널별 상세: 세션·참여 세션(참여율), 기기별 유입·가입 사용자. 기기: PC(desktop) / 모바일(그 외, 태블릿 포함)."""
     dev = lambda d: 'pc' if d == 'desktop' else 'mobile'
     blank = lambda: {'sessions': 0, 'engaged': 0, 'inflow_mobile': 0, 'inflow_pc': 0, 'signup_mobile': 0, 'signup_pc': 0}
@@ -217,16 +217,16 @@ def channel_detail(client, prop, start, end, rules, row_of, app_parts):
     for m, g, s, md, c, d, n in report(client, prop, start, end, dims + ['deviceCategory'], flt=f_in('eventName', ev)):
         det[ym(m)][classify(row_of(g, s, md, c), rules)]['signup_' + dev(d)] += n
 
-    # 카페24 앱 가입 시도·완료를 기기별로 카페24에 더함 (채널별 합계와 같은 방식)
+    # 카페24 앱 가입 완료를 기기별로 카페24에 더함 (채널별 합계와 같은 방식)
     mv = rules['cafe24_signup_move']
-    for prefix, event, people in app_parts:
+    if people:
         covered = defaultdict(int)
         for m, g, s, md, c, d, n in report(client, prop, start, end, dims + ['deviceCategory'],
-                                           flt=f_and(f_eq('eventName', event), f_in(mv['param'], mv['values']))):
+                                           flt=f_and(f_eq('eventName', mv['event']), f_in(mv['param'], mv['values']))):
             if classify(row_of(g, s, md, c), rules) != mv['from']:
                 covered[(ym(m), dev(d))] += n
         for (k, d), n in people.items():
-            key = prefix + d
+            key = 'signup_' + d
             x = min(max(n - covered[(k, d)], 0), det[k][mv['from']][key])
             det[k][mv['to']][key] += x
             if not mv['keep_from']:
