@@ -84,15 +84,15 @@ def month_ranges(start, end):
 
 
 def cafe24_funnel(prop, start, end, mv):
-    """카페24 가입 완료 수: GA4 탐색 '회원가입 유입경로'와 같은 방식.
+    """카페24 앱 가입 시도·완료 수: GA4 탐색 '회원가입 유입경로'와 같은 방식.
 
-    signup_entry 값(cafe24_app, cafe24_console)으로 '계정 만들기'를 시작해 '가입 완료'까지 간 사람 수를
-    월별·기기별로 센다. 탐색 보고서처럼 signup_entry는 첫 단계에서만 본다(가입 완료에는 값이 비는 경우가 있음). 돌려주는 값: {('2026-12', 'mobile'|'pc'): 사람 수}
+    signup_entry 값(cafe24_app)으로 '계정 만들기'를 시작한 사람(시도)과 '가입 완료'까지 간 사람(완료)을
+    월별·기기별로 센다. 탐색 보고서처럼 signup_entry는 첫 단계에서만 본다(가입 완료에는 값이 비는 경우가 있음). 돌려주는 값: (시도, 완료), 각각 {('2026-12', 'mobile'|'pc'): 사람 수}
     """
     from google.analytics import data_v1alpha as A
     cli = A.AlphaAnalyticsDataClient(credentials=_CREDS)
     param = mv['param'].split(':', 1)[-1]
-    out = defaultdict(int)
+    tried, done = defaultdict(int), defaultdict(int)
 
     def step(name, event, value=None):
         if value is None:
@@ -111,9 +111,10 @@ def cafe24_funnel(prop, start, end, mv):
                 funnel_breakdown=A.FunnelBreakdown(breakdown_dimension=A.Dimension(name='deviceCategory')))
             for r in cli.run_funnel_report(req).funnel_table.rows:
                 step_name, device = r.dimension_values[0].value, r.dimension_values[1].value
-                if step_name.endswith('done') and device != 'RESERVED_TOTAL':
+                if device != 'RESERVED_TOTAL':
+                    out = done if step_name.endswith('done') else tried
                     out[(ms[:7], 'pc' if device == 'desktop' else 'mobile')] += int(r.metric_values[0].value)
-    return out
+    return tried, done
 
 
 def ym(v):  # '202612' -> '2026-12'
@@ -143,12 +144,18 @@ def landing(client, prop, start, end, rules):
     for m, g, s, md, c, n in report(client, prop, start, end, ['yearMonth'] + FIRST_USER_DIMS, flt=f_in('eventName', ev)):
         signup[ym(m)][classify(row_of(g, s, md, c), rules)] += n
 
-    # 카페24 앱·콘솔 가입(signup_entry = cafe24_app / cafe24_console)을 카페24로 옮김.
+    # 카페24 앱 가입 시도·완료(signup_entry = cafe24_app)는 따로 보여준다.
+    # enabled=true일 때만 앱 가입을 Direct에서 카페24로 옮긴다(지금은 꺼 둠 = 처음 온 채널 그대로).
     # 옮기는 수 = GA4 탐색 '회원가입 유입경로'의 가입 완료 수(계정 만들기 → 가입 완료를 거친 사람).
     # 광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 두고, Direct로 잡힌 사람만 옮긴다.
     mv = rules['cafe24_signup_move']
     flt = f_and(f_eq('eventName', mv['event']), f_in(mv['param'], mv['values']))
-    c24 = cafe24_funnel(prop, start, end, mv) if mv['enabled'] else {}  # 꺼져 있으면 아무도 옮기지 않는다
+    tried, done = cafe24_funnel(prop, start, end, mv)
+    app = defaultdict(lambda: {'tried': 0, 'done': 0})
+    for name, part in (('tried', tried), ('done', done)):
+        for (k, _), n in part.items():
+            app[k][name] += n
+    c24 = done if mv['enabled'] else {}  # 꺼져 있으면 아무도 옮기지 않는다
     total = defaultdict(int)
     for (k, _), n in c24.items():
         total[k] += n
@@ -193,6 +200,7 @@ def landing(client, prop, start, end, rules):
         'totals': totals,
         'channel_detail': detail,
         'cafe24_app_moved': moved,
+        'cafe24_app': dict(sorted(app.items())),
     }
 
 
@@ -212,7 +220,7 @@ def channel_detail(client, prop, start, end, rules, row_of, c24_flt, c24_funnel)
     for m, g, s, md, c, d, n in report(client, prop, start, end, dims + ['deviceCategory'], flt=f_in('eventName', ev)):
         det[ym(m)][classify(row_of(g, s, md, c), rules)]['signup_' + dev(d)] += n
 
-    # 카페24 가입(cafe24_app·cafe24_console)을 기기별로 카페24로 옮김 (채널별 퍼널 표와 같은 방식)
+    # (enabled=true일 때) 카페24 앱 가입을 기기별로 카페24로 옮김 (채널별 퍼널 표와 같은 방식)
     mv = rules['cafe24_signup_move']
     covered = defaultdict(int)
     for m, g, s, md, c, d, n in report(client, prop, start, end, dims + ['deviceCategory'], flt=c24_flt):

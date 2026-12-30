@@ -4,8 +4,8 @@
    "channel": {
     "card": {
      "ai": 0,
-     "cafe24": 1,
-     "direct": 1,
+     "cafe24": 0,
+     "direct": 2,
      "etc": 1,
      "gdn": 0,
      "google_kw": 0,
@@ -14,8 +14,8 @@
     },
     "copy": {
      "ai": 2,
-     "cafe24": 21,
-     "direct": 15,
+     "cafe24": 3,
+     "direct": 33,
      "etc": 19,
      "gdn": 0,
      "google_kw": 2,
@@ -34,8 +34,8 @@
     },
     "signup": {
      "ai": 2,
-     "cafe24": 31,
-     "direct": 25,
+     "cafe24": 3,
+     "direct": 53,
      "etc": 82,
      "gdn": 39,
      "google_kw": 25,
@@ -44,8 +44,8 @@
     },
     "upload": {
      "ai": 2,
-     "cafe24": 26,
-     "direct": 17,
+     "cafe24": 3,
+     "direct": 40,
      "etc": 24,
      "gdn": 6,
      "google_kw": 5,
@@ -87,5 +87,5 @@
   "signup_from": "2026-10-07",
   "signup_to": "2026-12-29"
  },
- "updated": "2026-12-30 09:19"
+ "updated": "2026-12-30 14:41"
 }
