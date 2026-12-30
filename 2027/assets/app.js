@@ -62,6 +62,8 @@
     for (const m of ms) for (const [c, v] of Object.entries(D.ad_spend[m] || {})) r[c] = (r[c] || 0) + v;
     return r;
   }
+  // 카페24 가입에는 홈페이지를 거치지 않은 어드민 가입이 있어 유입으로 나눈 가입률은 보여주지 않는다
+  const suRate = (c, su, inflow) => c === 'cafe24' ? '–' : pct(su, inflow);
   const adsSum = o => ADS.reduce((a, c) => a + (o[c] || 0), 0);
 
   // ---------- 공통 조각 ----------
@@ -152,7 +154,7 @@
     for (const c of ids) {
       const col = COLORS[c], v = ST.map(([k]) => val(k, c));
       const tip = tipAttr(tipHtml(NAMES[c], [...ST.map(([, name, dot], i) => [dot, name, `${fmt(v[i])}명 (${pct(v[i], tot[i])})`]),
-        [null, '가입률', pct(v[1], v[0])]]));
+        [null, '가입률', suRate(c, v[1], v[0])]]));
       const a = pos[0][c], b = pos[1][c];
       if (a && b) {
         const x0 = X[0] + nw, x1 = X[1], mx = (x0 + x1) / 2;
@@ -161,22 +163,17 @@
       pos.forEach((p, i) => { if (p[c]) s += `<rect x="${X[i]}" y="${p[c][0]}" width="${nw}" height="${p[c][1]}" fill="${col}" rx="2"${tip}/>`; });
       if (a) s += `<text x="${X[0] - 8}" y="${a[0] + a[1] / 2 + 4}" text-anchor="end" style="font-size:calc(14px*var(--fz,1))" fill="#111827">${NAMES[c]}</text>`;
       // 막대 옆 숫자: 유입 인원 / 가입 인원 (가입률)
-      [a, b].forEach((q, i) => { if (q) s += `<text class="sf-n" x="${X[i] + nw + 6}" y="${q[0] + q[1] / 2 + 4}" style="font-size:calc(13px*var(--fz,1))" fill="#111827" pointer-events="none">${fmt(v[i])}${i && v[0] ? ` <tspan fill="#4B5563">(${pct(v[1], v[0])})</tspan>` : ''}</text>`; });
+      [a, b].forEach((q, i) => { if (q) s += `<text class="sf-n" x="${X[i] + nw + 6}" y="${q[0] + q[1] / 2 + 4}" style="font-size:calc(13px*var(--fz,1))" fill="#111827" pointer-events="none">${fmt(v[i])}${i && v[0] && c !== 'cafe24' ? ` <tspan fill="#4B5563">(${pct(v[1], v[0])})</tspan>` : ''}</text>`; });
     }
     return s + '</svg>';
   }
 
-  // ---------- 흐름 그래프 아래: 카페24 앱 가입 시도 → 완료 ----------
-  // 앱 고객은 랜딩을 거치지 않으므로 가입 시도를 유입으로 보고 카페24에 넣는다(fetch_ga4.py). 여기서는 앱 안의 두 단계만 따로 보여준다
-  function cafe24App(ms) {
+  // ---------- 흐름 그래프 아래: 카페24 유입의 뜻과 어드민 가입 ----------
+  function cafe24Note(ms) {
     const a = { tried: 0, done: 0 };
     for (const m of ms) { const x = (D.landing.cafe24_app || {})[m]; if (x) { a.tried += x.tried; a.done += x.done; } }
-    if (!a.tried) return '';
-    const n = (k, v) => `<span style="white-space:nowrap">${k} <b style="font-size:18px;color:#111827;margin-left:4px">${v}</b></span>`;
-    return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px;padding:14px 18px;background:#FFF8EB;border-radius:10px;font-size:13px;color:#4B5563">` +
-      `<b style="font-size:14px;color:#111827"><span class="dot" style="background:${COLORS.cafe24}"></span>카페24 앱 가입</b>` +
-      `${n('가입 시도', fmt(a.tried) + '명')}<span aria-hidden="true">→</span>${n('가입 완료', fmt(a.done) + '명')}${n('완료율', pct(a.done, a.tried))}` +
-      `<span style="font-size:12px">위 그래프의 카페24에 포함된 인원입니다.</span></div>`;
+    return `<p class="note">* 카페24 유입 = 카페24 배너·스토어·쇼핑몰을 통해 홈페이지에 방문한 고객</p>` +
+      (a.tried ? `<p class="note" style="margin-top:8px">* 홈페이지를 거치지 않고 카페24 어드민에서 바로 가입: <b>시도 ${fmt(a.tried)}명 → 완료 ${fmt(a.done)}명</b> (유입에는 넣지 않고 가입에만 포함)</p>` : '');
   }
 
   // ---------- 차트: 채널별 유입 → 가입 → 유료 전환 (3단계 흐름) ----------
@@ -231,7 +228,7 @@
     s += head(X[0], '유입', fmt(tot.inflow)) + head(X[1], '가입', fmt(tot.signup)) + head(X[2], '유료 전환', paid ? fmt(co.total.paid) : '–');
     s += arrow(X[0] + 70, X[1] - 50, '가입률', pct(tot.signup, tot.inflow)) + arrow(X[1] + 70, X[2] - 50, '유료 전환율', paid ? pct(co.total.paid, co.total.signup) : '–');
     const tips = Object.fromEntries(ids.map(c => [c, tipHtml(NAMES[c], [[C_IN, '유입', `${fmt(vin(c))}명 (${share(vin(c), sin)})`], [C_SU, '가입', `${fmt(vsu(c))}명 (${share(vsu(c), ssu)})`],
-      [null, '가입률', pct(vsu(c), vin(c))], [C_PAID, '유료 전환', paid ? `${fmt(vpa(c))}명 (${share(vpa(c), spa)})` : NA], [null, '유료 전환율', paid ? `${pct(vpa(c), mbs[c] || 0)} (Metabase 가입 ${fmt(mbs[c] || 0)}명)` : NA]])]));
+      [null, '가입률', suRate(c, vsu(c), vin(c))], [C_PAID, '유료 전환', paid ? `${fmt(vpa(c))}명 (${share(vpa(c), spa)})` : NA], [null, '유료 전환율', paid ? `${pct(vpa(c), mbs[c] || 0)} (Metabase 가입 ${fmt(mbs[c] || 0)}명)` : NA]])]));
     // 띠
     for (const c of ids) {
       const col = COLORS[c], tip = tips[c];
@@ -375,13 +372,13 @@
     };
     const tAll = D.landing.totals[m] || {};
     const avgEng = tAll.sessions ? tAll.engaged / tAll.sessions : 0, avgRate = tAll.inflow ? tAll.signup / tAll.inflow : 0;
-    const row = (cls, label, dot, r, plain = false) => `<tr class="${cls}"><th scope="row"><span class="dot" style="background:${dot}"></span>${label}</th>` +
-      `<td>${fmt(r.inflow)}</td><td>${plain ? pct0(r.engaged, r.sessions) : badge(r.sessions ? r.engaged / r.sessions : null, avgEng, pct0(r.engaged, r.sessions), r.inflow)}</td>` +
-      `<td>${fmt(r.signup)}</td><td>${plain ? pct(r.signup, r.inflow) : badge(r.inflow ? r.signup / r.inflow : null, avgRate, pct(r.signup, r.inflow), r.inflow)}</td>${mobileCell(r)}</tr>`;
+    const row = (cls, label, dot, r, id = null) => `<tr class="${cls}"><th scope="row"><span class="dot" style="background:${dot}"></span>${label}</th>` +
+      `<td>${fmt(r.inflow)}</td><td>${!id ? pct0(r.engaged, r.sessions) : badge(r.sessions ? r.engaged / r.sessions : null, avgEng, pct0(r.engaged, r.sessions), r.inflow)}</td>` +
+      `<td>${fmt(r.signup)}</td><td>${!id ? pct(r.signup, r.inflow) : id === 'cafe24' ? '–' : badge(r.inflow ? r.signup / r.inflow : null, avgRate, pct(r.signup, r.inflow), r.inflow)}</td>${mobileCell(r)}</tr>`;
     // 정렬: 기본은 유입 내림차순. 열 제목을 누르면 내림차순 → 오름차순 → 기본(유입 내림차순)
     const ratio = (a, b) => b ? a / b : -1;
     const sortVal = (c, r) => ({ inflow: r.inflow, eng: ratio(r.engaged, r.sessions), signup: r.signup,
-      rate: ratio(r.signup, r.inflow), mobile: ratio(r.inflow_mobile, r.inflow_mobile + r.inflow_pc) }[state.sort]);
+      rate: c === 'cafe24' ? -1 : ratio(r.signup, r.inflow), mobile: ratio(r.inflow_mobile, r.inflow_mobile + r.inflow_pc) }[state.sort]);
     const order = list => !state.sort ? list : list.slice().sort((a, b) => {
       const va = sortVal(a.id, a.r), vb = sortVal(b.id, b.r);
       if (va === -1 && vb !== -1) return 1;
@@ -390,7 +387,7 @@
     });
     const ids = [...ADS, 'ai', 'direct', 'organic', 'sns', 'etc'].filter(c => NAMES[c]);
     let body = '';
-    for (const x of order(ids.map(c => ({ id: c, r: raw([c]) })))) body += row('', NAMES[x.id], COLORS[x.id], x.r);
+    for (const x of order(ids.map(c => ({ id: c, r: raw([c]) })))) body += row('', NAMES[x.id], COLORS[x.id], x.r, x.id);
     const t = D.landing.totals[m] || {}, dv = D.landing.device[m] || { inflow: {}, signup: {} };
     const mob = o => sum(o) - (o.pc || 0);
     const tot = { inflow: t.inflow || 0, signup: t.signup || 0, sessions: t.sessions || 0, engaged: t.engaged || 0,
@@ -400,7 +397,7 @@
       const aria = on ? (state.dir === 'desc' ? 'descending' : 'ascending') : 'none';
       return `<th scope="col" aria-sort="${aria}"${center ? ' style="text-align:center"' : ''}><button type="button" class="sort${on ? ' on' : ''}" data-sort="${key}">${label} <span class="arr">${arrow}</span></button></th>`;
     };
-    const foot = row('', '합계', 'transparent', tot, true).replace('<tr class="">', '<tr>').replace(/<span class="dot"[^>]*><\/span>/, '');
+    const foot = row('', '합계', 'transparent', tot).replace('<tr class="">', '<tr>').replace(/<span class="dot"[^>]*><\/span>/, '');
     return `<div class="tw"><table class="t t-eq" style="min-width:700px"><thead><tr><th scope="col">유입 채널</th>${sh('inflow', '유입')}${sh('eng', '참여율')}${sh('signup', '회원가입')}${sh('rate', '회원가입률')}${sh('mobile', '모바일 비중 <span class="mut mw">(유입 → 가입)</span>', true)}</tr></thead>` +
       `<tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
   }
@@ -574,7 +571,7 @@
     h += `<section><div class="card"><div class="card-h"><div class="l"><h3>채널별 유입 → 가입 → 유료 전환 흐름</h3></div>
       <div class="r"><p class="flow-note">${flowMs === ms ? `<b>누적 가입 고객</b> 기준입니다. ${mLabel(ms[ms.length - 1])} 가입 고객의 유료 전환은 집계 중입니다.` : basisNote(flowMs[0])}</p>
       <select class="dd" data-flow-select aria-label="기간 선택">${opts}</select></div></div>
-      ${flow3(landingCh(flowMs), totals(flowMs), cohortPaid(flowMs))}${cafe24App(flowMs)}</div></section>`;
+      ${flow3(landingCh(flowMs), totals(flowMs), cohortPaid(flowMs))}${cafe24Note(flowMs)}</div></section>`;
 
     h += `<section><div class="grid2">
       <div class="card"><div class="card-h"><div class="l"><h3>회원가입 채널 구성비</h3></div></div>
@@ -613,7 +610,7 @@
       <div class="card"><div class="card-h"><div class="l"><h3>채널별 성과 요약</h3></div></div>${channelDetailTable(m)}
         <p class="note">* 참여율 = 참여 세션 ÷ 전체 세션 (참여 세션은 10초 넘게 머물렀거나, 2페이지 이상 봤거나, 가입 같은 주요 행동을 한 방문)</p><p class="note" style="margin-top:8px">${LEVELS}</p></div>
       <div class="grid-flow">
-        <div class="card"><div class="card-h"><div class="l"><h3>채널 별 유입 → 가입 흐름</h3></div></div><div class="tw">${flowChart(ch, t)}</div>${cafe24App(ms)}</div>
+        <div class="card"><div class="card-h"><div class="l"><h3>채널 별 유입 → 가입 흐름</h3></div></div><div class="tw">${flowChart(ch, t)}</div>${cafe24Note(ms)}</div>
         <div class="col-stack">
           <div class="card"><div class="card-h"><div class="l"><h3>기기별 비중</h3></div><div class="legend"><span><span class="dot" style="background:${C_MO}"></span>모바일·태블릿</span><span><span class="dot" style="background:${C_PC}"></span>PC</span></div></div>${deviceShare(dv)}</div>
           <div class="card"><div class="card-h"><div class="l"><h3>가입 수단 비중</h3></div></div>${methodBars((D.signup_methods || {})[m], C_SU, '가입')}</div>
