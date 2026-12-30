@@ -254,7 +254,7 @@
       }
       if (L1[c]) {
         s += node(X[1], L1[c], col, tip);
-        if (L1[c][1] >= 11) s += lbl(X[1] + nw + 10, L1[c][0] + L1[c][1] / 2 + 5, 'start', `<tspan font-weight="700">${share(vsu(c), ssu)}</tspan>`);
+        if (L1[c][1] >= 11) s += lbl(X[1] + nw + 10, L1[c][0] + L1[c][1] / 2 + 5, 'start', `<tspan font-weight="700">${fmt(vsu(c))}</tspan>${vin(c) && c !== 'cafe24' ? ` <tspan fill="#4B5563">(${suRate(c, vsu(c), vin(c))})</tspan>` : ''}`);  // 회원가입 탭과 같은 '인원 (가입률)'
       }
       if (L2[c]) {
         s += node(X[2], L2[c], col, tip);
