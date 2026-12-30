@@ -258,7 +258,7 @@
       }
       if (L2[c]) {
         s += node(X[2], L2[c], col, tip);
-        if (L2[c][1] >= 11) s += lbl(X[2] + nw + 10, L2[c][0] + L2[c][1] / 2 + 5, 'start', `<tspan font-weight="700">${share(vpa(c), spa)}</tspan>`);
+        if (L2[c][1] >= 11) s += lbl(X[2] + nw + 10, L2[c][0] + L2[c][1] / 2 + 5, 'start', `<tspan font-weight="700">${fmt(vpa(c))}</tspan>${mbs[c] ? ` <tspan fill="#4B5563">(${pct(vpa(c), mbs[c])})</tspan>` : ''}`);  // 유료 전환 탭과 같은 '인원 (유료 전환율)'
       }
     }
     if (!spa) {  // 유료 전환 칸이 비어 있을 때 자리 표시
