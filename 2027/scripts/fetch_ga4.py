@@ -86,15 +86,18 @@ def month_ranges(start, end):
 def cafe24_funnel(prop, start, end, mv):
     """카페24 가입 완료 수: GA4 탐색 '회원가입 유입경로'와 같은 방식.
 
-    signup_entry 값(cafe24_app, cafe24_console)마다 '계정 만들기 → 가입 완료'를 순서대로 거친 사람 수를
-    월별·기기별로 센다. 돌려주는 값: {('2026-12', 'mobile'|'pc'): 사람 수}
+    signup_entry 값(cafe24_app, cafe24_console)으로 '계정 만들기'를 시작해 '가입 완료'까지 간 사람 수를
+    월별·기기별로 센다. 탐색 보고서처럼 signup_entry는 첫 단계에서만 본다(가입 완료에는 값이 비는 경우가 있음). 돌려주는 값: {('2026-12', 'mobile'|'pc'): 사람 수}
     """
     from google.analytics import data_v1alpha as A
     cli = A.AlphaAnalyticsDataClient(credentials=_CREDS)
     param = mv['param'].split(':', 1)[-1]
     out = defaultdict(int)
 
-    def step(name, event, value):
+    def step(name, event, value=None):
+        if value is None:
+            return A.FunnelStep(name=name, filter_expression=A.FunnelFilterExpression(
+                funnel_event_filter=A.FunnelEventFilter(event_name=event)))
         pf = A.FunnelParameterFilterExpression(funnel_parameter_filter=A.FunnelParameterFilter(
             event_parameter_name=param, string_filter=A.StringFilter(match_type=A.StringFilter.MatchType.EXACT, value=value)))
         return A.FunnelStep(name=name, filter_expression=A.FunnelFilterExpression(
@@ -104,7 +107,7 @@ def cafe24_funnel(prop, start, end, mv):
         for value in mv['values']:
             req = A.RunFunnelReportRequest(
                 property=f'properties/{prop}', date_ranges=[A.DateRange(start_date=ms, end_date=me)],
-                funnel=A.Funnel(steps=[step('start', mv['funnel_start_event'], value), step('done', mv['event'], value)]),
+                funnel=A.Funnel(steps=[step('start', mv['funnel_start_event'], value), step('done', mv['event'])]),
                 funnel_breakdown=A.FunnelBreakdown(breakdown_dimension=A.Dimension(name='deviceCategory')))
             for r in cli.run_funnel_report(req).funnel_table.rows:
                 step_name, device = r.dimension_values[0].value, r.dimension_values[1].value

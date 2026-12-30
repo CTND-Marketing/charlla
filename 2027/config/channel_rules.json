@@ -92,7 +92,7 @@
 
   "cafe24_signup_move": {
     "enabled": true,
-    "_설명": "enabled=false로 바꾸면 이 규칙을 끈다. 카페24 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app + 회원가입:cafe24_console. 홈페이지 GA4: 탐색 보고서와 같은 유입경로 방식으로 signup_entry 값마다 funnel_start_event(계정 만들기) → event(가입 완료)를 거친 사람 수를 세서, Direct로 잡힌 사람만 카페24로 옮김(광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 둠. 총 가입수는 그대로). 콘솔 GA4(유료 전환 탭)에는 signup_entry가 없어서, 가입 방식(method)이 cafe24이고 홈페이지 가입 버튼 기록(acq_entry_cta)이 (none)인 가입을 같은 것으로 본다",
+    "_설명": "enabled=false로 바꾸면 이 규칙을 끈다. 카페24 가입 = GA4 탐색 '회원가입 유입경로'의 회원가입:cafe24_app + 회원가입:cafe24_console. 홈페이지 GA4: 탐색 보고서와 같은 유입경로 방식으로 signup_entry 값으로 funnel_start_event(계정 만들기)를 시작해 event(가입 완료)까지 간 사람 수를 세서, Direct로 잡힌 사람만 카페24로 옮김(광고·검색 등 유입 채널이 확인된 사람은 그 채널에 그대로 둠. 총 가입수는 그대로). 콘솔 GA4(유료 전환 탭)에는 signup_entry가 없어서, 가입 방식(method)이 cafe24이고 홈페이지 가입 버튼 기록(acq_entry_cta)이 (none)인 가입을 같은 것으로 본다",
     "event": "sign_up",
     "funnel_start_event": "sign_up_create_account",
     "param": "customEvent:signup_entry",
