@@ -1,0 +1,297 @@
+{
+ "updated_at": "2026-12-24 15:05",
+ "period": {
+  "start": "2026-12-01",
+  "end": "2026-12-23"
+ },
+ "config": {
+  "year": 2027,
+  "paid_baseline": 665,
+  "paid_target": 1000,
+  "console_attribution_since": "2026-12-10",
+  "paid_baseline_date": "2026-12-15"
+ },
+ "channels": [
+  {
+   "id": "ai",
+   "name": "AI"
+  },
+  {
+   "id": "direct",
+   "name": "Direct"
+  },
+  {
+   "id": "google_kw",
+   "name": "구글 키워드"
+  },
+  {
+   "id": "gdn",
+   "name": "구글 GDN"
+  },
+  {
+   "id": "naver_kw",
+   "name": "네이버 키워드"
+  },
+  {
+   "id": "cafe24",
+   "name": "카페24"
+  },
+  {
+   "id": "organic",
+   "name": "Organic"
+  },
+  {
+   "id": "sns",
+   "name": "SNS"
+  },
+  {
+   "id": "etc",
+   "name": "기타"
+  }
+ ],
+ "ads_members": [
+  "google_kw",
+  "gdn",
+  "naver_kw",
+  "cafe24"
+ ],
+ "landing": {
+  "channel": {
+   "2026-12": {
+    "inflow": {
+     "gdn": 2186,
+     "direct": 1188,
+     "google_kw": 719,
+     "organic": 315,
+     "naver_kw": 173,
+     "ai": 35,
+     "cafe24": 16,
+     "etc": 71,
+     "sns": 13
+    },
+    "signup": {
+     "direct": 33,
+     "gdn": 66,
+     "google_kw": 23,
+     "organic": 12,
+     "naver_kw": 7,
+     "ai": 2,
+     "cafe24": 28
+    }
+   }
+  },
+  "device": {
+   "2026-12": {
+    "inflow": {
+     "mobile": 3044,
+     "pc": 1650,
+     "tablet": 23
+    },
+    "signup": {
+     "mobile": 102,
+     "pc": 68,
+     "tablet": 1
+    }
+   }
+  },
+  "daily": {
+   "2026-12-01": {
+    "inflow": 325,
+    "signup": 6
+   },
+   "2026-12-02": {
+    "inflow": 373,
+    "signup": 10
+   },
+   "2026-12-03": {
+    "inflow": 367,
+    "signup": 4
+   },
+   "2026-12-04": {
+    "inflow": 377,
+    "signup": 10
+   },
+   "2026-12-05": {
+    "inflow": 59,
+    "signup": 0
+   },
+   "2026-12-06": {
+    "inflow": 68,
+    "signup": 1
+   },
+   "2026-12-07": {
+    "inflow": 349,
+    "signup": 4
+   },
+   "2026-12-08": {
+    "inflow": 287,
+    "signup": 14
+   },
+   "2026-12-09": {
+    "inflow": 275,
+    "signup": 8
+   },
+   "2026-12-10": {
+    "inflow": 338,
+    "signup": 15
+   },
+   "2026-12-11": {
+    "inflow": 348,
+    "signup": 16
+   },
+   "2026-12-12": {
+    "inflow": 75,
+    "signup": 0
+   },
+   "2026-12-13": {
+    "inflow": 72,
+    "signup": 2
+   },
+   "2026-12-14": {
+    "inflow": 268,
+    "signup": 7
+   },
+   "2026-12-15": {
+    "inflow": 320,
+    "signup": 8
+   },
+   "2026-12-16": {
+    "inflow": 267,
+    "signup": 19
+   },
+   "2026-12-17": {
+    "inflow": 314,
+    "signup": 9
+   },
+   "2026-12-18": {
+    "inflow": 306,
+    "signup": 4
+   },
+   "2026-12-19": {
+    "inflow": 51,
+    "signup": 2
+   },
+   "2026-12-20": {
+    "inflow": 67,
+    "signup": 0
+   },
+   "2026-12-21": {
+    "inflow": 262,
+    "signup": 8
+   },
+   "2026-12-22": {
+    "inflow": 304,
+    "signup": 8
+   },
+   "2026-12-23": {
+    "inflow": 343,
+    "signup": 16
+   }
+  },
+  "totals": {
+   "2026-12": {
+    "inflow": 4714,
+    "signup": 171,
+    "sessions": 6526,
+    "engaged": 3542
+   }
+  },
+  "channel_detail": {
+   "2026-12": {
+    "gdn": {
+     "sessions": 2973,
+     "engaged": 1500,
+     "inflow_mobile": 2131,
+     "inflow_pc": 56,
+     "signup_mobile": 64,
+     "signup_pc": 2
+    },
+    "direct": {
+     "sessions": 1820,
+     "engaged": 1025,
+     "inflow_mobile": 192,
+     "inflow_pc": 997,
+     "signup_mobile": 14,
+     "signup_pc": 19
+    },
+    "google_kw": {
+     "sessions": 758,
+     "engaged": 399,
+     "inflow_mobile": 565,
+     "inflow_pc": 154,
+     "signup_mobile": 19,
+     "signup_pc": 4
+    },
+    "organic": {
+     "sessions": 518,
+     "engaged": 327,
+     "inflow_mobile": 51,
+     "inflow_pc": 265,
+     "signup_mobile": 0,
+     "signup_pc": 12
+    },
+    "naver_kw": {
+     "sessions": 218,
+     "engaged": 156,
+     "inflow_mobile": 115,
+     "inflow_pc": 58,
+     "signup_mobile": 6,
+     "signup_pc": 1
+    },
+    "ai": {
+     "sessions": 60,
+     "engaged": 37,
+     "inflow_mobile": 3,
+     "inflow_pc": 32,
+     "signup_mobile": 0,
+     "signup_pc": 2
+    },
+    "etc": {
+     "sessions": 149,
+     "engaged": 99,
+     "inflow_mobile": 6,
+     "inflow_pc": 65,
+     "signup_mobile": 0,
+     "signup_pc": 0
+    },
+    "cafe24": {
+     "sessions": 20,
+     "engaged": 14,
+     "inflow_mobile": 0,
+     "inflow_pc": 16,
+     "signup_mobile": 0,
+     "signup_pc": 28
+    },
+    "sns": {
+     "sessions": 13,
+     "engaged": 6,
+     "inflow_mobile": 6,
+     "inflow_pc": 7,
+     "signup_mobile": 0,
+     "signup_pc": 0
+    }
+   }
+  },
+  "cafe24_app_moved": {
+   "2026-12": 25
+  }
+ },
+ "signup_methods": {
+  "2026-12": {
+   "google": 83,
+   "cafe24": 36,
+   "naver": 29,
+   "email": 18,
+   "nhn": 2,
+   "makeshop": 1
+  }
+ },
+ "ad_spend": {
+  "2026-12": {
+   "google_kw": 2600000.0,
+   "gdn": 1900000.0,
+   "naver_kw": 900000.0,
+   "cafe24": 5580000.0
+  }
+ }
+}

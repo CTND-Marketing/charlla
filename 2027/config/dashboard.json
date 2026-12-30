@@ -1,0 +1,11 @@
+{
+  "_설명": "대시보드 기본 설정. year = 월 버튼 1~12월의 연도. start_date 이후 year 이전 달(예: 2026-12)은 회원가입·유료 전환 탭 월 버튼 맨 앞에 \"26년 12월\"처럼 따로 표시됩니다.",
+  "year": 2027,
+  "start_date": "2026-12-01",
+  "paid_baseline": 665,
+  "paid_baseline_date": "2026-12-15",
+  "paid_target": 1000,
+  "ga4_landing_property": "374065539",
+  "ga4_console_property": "428286424",
+  "console_attribution_since": "2026-12-10"
+}

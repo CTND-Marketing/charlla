@@ -1,0 +1,89 @@
+{
+ "cohort": {
+  "2026-12": {
+   "channel": {
+    "card": {
+     "ai": 0,
+     "cafe24": 0,
+     "direct": 0,
+     "etc": 1,
+     "gdn": 0,
+     "google_kw": 0,
+     "naver_kw": 0,
+     "organic": 0
+    },
+    "copy": {
+     "ai": 1,
+     "cafe24": 6,
+     "direct": 7,
+     "etc": 18,
+     "gdn": 0,
+     "google_kw": 1,
+     "naver_kw": 0,
+     "organic": 0
+    },
+    "paid": {
+     "ai": 0,
+     "cafe24": 0,
+     "direct": 0,
+     "etc": 0,
+     "gdn": 0,
+     "google_kw": 0,
+     "naver_kw": 0,
+     "organic": 0
+    },
+    "signup": {
+     "ai": 1,
+     "cafe24": 8,
+     "direct": 12,
+     "etc": 77,
+     "gdn": 25,
+     "google_kw": 19,
+     "naver_kw": 3,
+     "organic": 6
+    },
+    "upload": {
+     "ai": 1,
+     "cafe24": 7,
+     "direct": 7,
+     "etc": 23,
+     "gdn": 5,
+     "google_kw": 3,
+     "naver_kw": 1,
+     "organic": 2
+    }
+   },
+   "method": {
+    "cafe24": 20,
+    "email": 8,
+    "google": 59,
+    "naver": 26,
+    "nhn": 2,
+    "unknown": 36
+   },
+   "paid": 0,
+   "plan": {
+    "무료 체험": 151
+   },
+   "platform": {
+    "cafe24": 29,
+    "direct": 120,
+    "godomall": 2
+   },
+   "signup": 151
+  }
+ },
+ "cum_paid": null,
+ "months": {
+  "2026-12": {
+   "churn": null,
+   "paid": 21
+  }
+ },
+ "source": {
+  "rows": 582,
+  "signup_from": "2026-10-07",
+  "signup_to": "2026-12-22"
+ },
+ "updated": "2026-12-24 16:20"
+}
