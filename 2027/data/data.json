@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 14:47",
+ "updated_at": "2026-12-30 15:05",
  "period": {
   "start": "2026-12-01",
   "end": "2026-12-29"
@@ -65,7 +65,7 @@
      "organic": 360,
      "naver_kw": 196,
      "ai": 43,
-     "cafe24": 46,
+     "cafe24": 115,
      "sns": 20,
      "etc": 58
     },
@@ -75,7 +75,7 @@
      "google_kw": 26,
      "organic": 13,
      "naver_kw": 7,
-     "cafe24": 6,
+     "cafe24": 53,
      "ai": 3,
      "etc": 2
     }
@@ -275,9 +275,9 @@
      "sessions": 128,
      "engaged": 99,
      "inflow_mobile": 0,
-     "inflow_pc": 46,
+     "inflow_pc": 115,
      "signup_mobile": 0,
-     "signup_pc": 6
+     "signup_pc": 53
     },
     "sns": {
      "sessions": 20,
@@ -297,7 +297,6 @@
     }
    }
   },
-  "cafe24_app_moved": {},
   "cafe24_app": {
    "2026-12": {
     "tried": 72,
