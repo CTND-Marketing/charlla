@@ -168,6 +168,19 @@
     return s + '</svg>';
   }
 
+  // ---------- 흐름 그래프 아래: 카페24 앱 가입 시도 → 완료 ----------
+  // 앱 고객은 랜딩을 거치지 않아 위 그래프에서는 대부분 Direct. 그래서 앱 안의 두 단계만 따로 보여준다
+  function cafe24App(ms) {
+    const a = { tried: 0, done: 0 };
+    for (const m of ms) { const x = (D.landing.cafe24_app || {})[m]; if (x) { a.tried += x.tried; a.done += x.done; } }
+    if (!a.tried) return '';
+    const n = (k, v) => `<span style="white-space:nowrap">${k} <b style="font-size:18px;color:#111827;margin-left:4px">${v}</b></span>`;
+    return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px;padding:14px 18px;background:#FFF8EB;border-radius:10px;font-size:13px;color:#4B5563">` +
+      `<b style="font-size:14px;color:#111827"><span class="dot" style="background:${COLORS.cafe24}"></span>카페24 앱 가입</b>` +
+      `${n('가입 시도', fmt(a.tried) + '명')}<span aria-hidden="true">→</span>${n('가입 완료', fmt(a.done) + '명')}${n('완료율', pct(a.done, a.tried))}` +
+      `<span style="font-size:12px">위 그래프에서는 대부분 Direct에 포함됩니다.</span></div>`;
+  }
+
   // ---------- 차트: 채널별 유입 → 가입 → 유료 전환 (3단계 흐름) ----------
   // paid: { 채널: 유료 전환 수 }. 그 달 '가입자' 중 지금까지 유료 전환한 사람(언제 결제했든 가입한 달에 센다). 없으면 null
   // 그 달 가입자의 유료 전환 집계가 끝나는 때 = 다음 달 말 (무료 체험 30일). open: 아직 집계 중
@@ -562,7 +575,7 @@
     h += `<section><div class="card"><div class="card-h"><div class="l"><h3>채널별 유입 → 가입 → 유료 전환 흐름</h3></div>
       <div class="r"><p class="flow-note">${flowMs === ms ? `<b>누적 가입 고객</b> 기준입니다. ${mLabel(ms[ms.length - 1])} 가입 고객의 유료 전환은 집계 중입니다.` : basisNote(flowMs[0])}</p>
       <select class="dd" data-flow-select aria-label="기간 선택">${opts}</select></div></div>
-      ${flow3(landingCh(flowMs), totals(flowMs), cohortPaid(flowMs))}</div></section>`;
+      ${flow3(landingCh(flowMs), totals(flowMs), cohortPaid(flowMs))}${cafe24App(flowMs)}</div></section>`;
 
     h += `<section><div class="grid2">
       <div class="card"><div class="card-h"><div class="l"><h3>회원가입 채널 구성비</h3></div></div>
@@ -601,7 +614,7 @@
       <div class="card"><div class="card-h"><div class="l"><h3>채널별 성과 요약</h3></div></div>${channelDetailTable(m)}
         <p class="note">* 참여율 = 참여 세션 ÷ 전체 세션 (참여 세션은 10초 넘게 머물렀거나, 2페이지 이상 봤거나, 가입 같은 주요 행동을 한 방문)</p><p class="note" style="margin-top:8px">${LEVELS}</p></div>
       <div class="grid-flow">
-        <div class="card"><div class="card-h"><div class="l"><h3>채널 별 유입 → 가입 흐름</h3></div></div><div class="tw">${flowChart(ch)}</div></div>
+        <div class="card"><div class="card-h"><div class="l"><h3>채널 별 유입 → 가입 흐름</h3></div></div><div class="tw">${flowChart(ch)}</div>${cafe24App(ms)}</div>
         <div class="col-stack">
           <div class="card"><div class="card-h"><div class="l"><h3>기기별 비중</h3></div><div class="legend"><span><span class="dot" style="background:${C_MO}"></span>모바일·태블릿</span><span><span class="dot" style="background:${C_PC}"></span>PC</span></div></div>${deviceShare(dv)}</div>
           <div class="card"><div class="card-h"><div class="l"><h3>가입 수단 비중</h3></div></div>${methodBars((D.signup_methods || {})[m], C_SU, '가입')}</div>
