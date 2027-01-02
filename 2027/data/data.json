@@ -1,8 +1,8 @@
 {
- "updated_at": "2027-01-01 15:41",
+ "updated_at": "2027-01-02 14:57",
  "period": {
   "start": "2026-12-01",
-  "end": "2026-12-31"
+  "end": "2027-01-01"
  },
  "config": {
   "year": 2027,
@@ -79,6 +79,18 @@
      "ai": 3,
      "etc": 3
     }
+   },
+   "2027-01": {
+    "inflow": {
+     "direct": 67,
+     "gdn": 10,
+     "organic": 3,
+     "cafe24": 1
+    },
+    "signup": {
+     "direct": 1,
+     "cafe24": 1
+    }
    }
   },
   "device": {
@@ -92,6 +104,15 @@
      "pc": 118,
      "mobile": 117,
      "tablet": 1
+    }
+   },
+   "2027-01": {
+    "inflow": {
+     "pc": 57,
+     "mobile": 24
+    },
+    "signup": {
+     "mobile": 1
     }
    }
   },
@@ -219,6 +240,10 @@
    "2026-12-31": {
     "inflow": 165,
     "signup": 6
+   },
+   "2027-01-01": {
+    "inflow": 81,
+    "signup": 1
    }
   },
   "totals": {
@@ -227,6 +252,12 @@
     "signup": 236,
     "sessions": 8310,
     "engaged": 4314
+   },
+   "2027-01": {
+    "inflow": 81,
+    "signup": 1,
+    "sessions": 90,
+    "engaged": 34
    }
   },
   "channel_detail": {
@@ -303,12 +334,50 @@
      "signup_mobile": 0,
      "signup_pc": 3
     }
+   },
+   "2027-01": {
+    "direct": {
+     "sessions": 70,
+     "engaged": 28,
+     "inflow_mobile": 15,
+     "inflow_pc": 52,
+     "signup_mobile": 1,
+     "signup_pc": 0
+    },
+    "gdn": {
+     "sessions": 15,
+     "engaged": 3,
+     "inflow_mobile": 9,
+     "inflow_pc": 1,
+     "signup_mobile": 0,
+     "signup_pc": 0
+    },
+    "organic": {
+     "sessions": 3,
+     "engaged": 2,
+     "inflow_mobile": 0,
+     "inflow_pc": 3,
+     "signup_mobile": 0,
+     "signup_pc": 0
+    },
+    "cafe24": {
+     "sessions": 2,
+     "engaged": 1,
+     "inflow_mobile": 0,
+     "inflow_pc": 1,
+     "signup_mobile": 1,
+     "signup_pc": 0
+    }
    }
   },
   "cafe24_app": {
    "2026-12": {
     "tried": 83,
     "done": 55
+   },
+   "2027-01": {
+    "tried": 3,
+    "done": 1
    }
   }
  },
@@ -321,6 +390,9 @@
    "nhn": 2,
    "imweb": 1,
    "makeshop": 1
+  },
+  "2027-01": {
+   "cafe24": 1
   }
  },
  "ad_spend": {
